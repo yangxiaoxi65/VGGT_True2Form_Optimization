@@ -1,0 +1,1050 @@
+[
+  {
+    "type": "connectivity",
+    "strokes": [
+      0,
+      3
+    ],
+    "likelihood": 0.05869578725477426,
+    "endpoints": [
+      "end",
+      "start"
+    ]
+  },
+  {
+    "type": "connectivity",
+    "strokes": [
+      0,
+      6
+    ],
+    "likelihood": 0.19121499918446522,
+    "endpoints": [
+      "end",
+      "start"
+    ]
+  },
+  {
+    "type": "connectivity",
+    "strokes": [
+      0,
+      15
+    ],
+    "likelihood": 0.24952632499345018,
+    "endpoints": [
+      "end",
+      "end"
+    ]
+  },
+  {
+    "type": "connectivity",
+    "strokes": [
+      3,
+      6
+    ],
+    "likelihood": 0.05493341739100595,
+    "endpoints": [
+      "start",
+      "start"
+    ]
+  },
+  {
+    "type": "connectivity",
+    "strokes": [
+      3,
+      15
+    ],
+    "likelihood": 0.05112613481256564,
+    "endpoints": [
+      "start",
+      "end"
+    ]
+  },
+  {
+    "type": "connectivity",
+    "strokes": [
+      3,
+      4
+    ],
+    "likelihood": 0.14362053923709145,
+    "endpoints": [
+      "end",
+      "start"
+    ]
+  },
+  {
+    "type": "connectivity",
+    "strokes": [
+      3,
+      9
+    ],
+    "likelihood": 0.09052030639029182,
+    "endpoints": [
+      "end",
+      "end"
+    ]
+  },
+  {
+    "type": "connectivity",
+    "strokes": [
+      4,
+      9
+    ],
+    "likelihood": 0.9518692236367462,
+    "endpoints": [
+      "start",
+      "end"
+    ]
+  },
+  {
+    "type": "connectivity",
+    "strokes": [
+      4,
+      10
+    ],
+    "likelihood": 0.05569534483656603,
+    "endpoints": [
+      "end",
+      "end"
+    ]
+  },
+  {
+    "type": "connectivity",
+    "strokes": [
+      4,
+      11
+    ],
+    "likelihood": 0.0057264443333180995,
+    "endpoints": [
+      "end",
+      "end"
+    ]
+  },
+  {
+    "type": "connectivity",
+    "strokes": [
+      6,
+      15
+    ],
+    "likelihood": 0.6389425717736945,
+    "endpoints": [
+      "start",
+      "end"
+    ]
+  },
+  {
+    "type": "connectivity",
+    "strokes": [
+      8,
+      17
+    ],
+    "likelihood": 0.0589164135631987,
+    "endpoints": [
+      "start",
+      "end"
+    ]
+  },
+  {
+    "type": "connectivity",
+    "strokes": [
+      8,
+      16
+    ],
+    "likelihood": 0.07672202361450084,
+    "endpoints": [
+      "end",
+      "end"
+    ]
+  },
+  {
+    "type": "connectivity",
+    "strokes": [
+      10,
+      11
+    ],
+    "likelihood": 0.011834643370662343,
+    "endpoints": [
+      "end",
+      "end"
+    ]
+  },
+  {
+    "type": "connectivity",
+    "strokes": [
+      13,
+      16
+    ],
+    "likelihood": 0.06422502485029971,
+    "endpoints": [
+      "start",
+      "start"
+    ]
+  },
+  {
+    "type": "connectivity",
+    "strokes": [
+      13,
+      17
+    ],
+    "likelihood": 0.07375996992828708,
+    "endpoints": [
+      "end",
+      "start"
+    ]
+  },
+  {
+    "type": "parallel",
+    "strokes": [
+      0,
+      4
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "parallel",
+    "strokes": [
+      0,
+      7
+    ],
+    "likelihood": 0.974861190090266
+  },
+  {
+    "type": "parallel",
+    "strokes": [
+      0,
+      8
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "parallel",
+    "strokes": [
+      0,
+      13
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "parallel",
+    "strokes": [
+      1,
+      2
+    ],
+    "likelihood": 0.36247039942058745
+  },
+  {
+    "type": "parallel",
+    "strokes": [
+      1,
+      17
+    ],
+    "likelihood": 0.14888665610714888
+  },
+  {
+    "type": "parallel",
+    "strokes": [
+      2,
+      3
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "parallel",
+    "strokes": [
+      2,
+      16
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "parallel",
+    "strokes": [
+      2,
+      17
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "parallel",
+    "strokes": [
+      3,
+      16
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "parallel",
+    "strokes": [
+      3,
+      17
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "parallel",
+    "strokes": [
+      4,
+      7
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "parallel",
+    "strokes": [
+      4,
+      8
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "parallel",
+    "strokes": [
+      4,
+      13
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "parallel",
+    "strokes": [
+      5,
+      7
+    ],
+    "likelihood": 0.128730102272663
+  },
+  {
+    "type": "parallel",
+    "strokes": [
+      6,
+      9
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "parallel",
+    "strokes": [
+      6,
+      10
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "parallel",
+    "strokes": [
+      6,
+      15
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "parallel",
+    "strokes": [
+      7,
+      8
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "parallel",
+    "strokes": [
+      7,
+      13
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "parallel",
+    "strokes": [
+      8,
+      13
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "parallel",
+    "strokes": [
+      9,
+      10
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "parallel",
+    "strokes": [
+      9,
+      15
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "parallel",
+    "strokes": [
+      10,
+      15
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "parallel",
+    "strokes": [
+      16,
+      17
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      0,
+      1
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      0,
+      2
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      0,
+      3
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      0,
+      6
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      0,
+      9
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      0,
+      10
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      0,
+      15
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      0,
+      16
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      0,
+      17
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      1,
+      4
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      1,
+      5
+    ],
+    "likelihood": 0.7966024881719412
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      1,
+      6
+    ],
+    "likelihood": 0.7447534595840472
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      1,
+      7
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      1,
+      8
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      1,
+      9
+    ],
+    "likelihood": 0.8434055446210795
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      1,
+      10
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      1,
+      13
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      1,
+      15
+    ],
+    "likelihood": 0.7314714761277961
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      2,
+      4
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      2,
+      5
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      2,
+      6
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      2,
+      7
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      2,
+      8
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      2,
+      9
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      2,
+      10
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      2,
+      11
+    ],
+    "likelihood": 0.18639315400880432
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      2,
+      13
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      2,
+      15
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      3,
+      4
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      3,
+      5
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      3,
+      6
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      3,
+      7
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      3,
+      8
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      3,
+      9
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      3,
+      10
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      3,
+      11
+    ],
+    "likelihood": 0.3485749885919786
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      3,
+      13
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      3,
+      15
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      4,
+      6
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      4,
+      9
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      4,
+      10
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      4,
+      15
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      4,
+      16
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      4,
+      17
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      5,
+      6
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      5,
+      9
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      5,
+      10
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      5,
+      15
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      5,
+      16
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      5,
+      17
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      6,
+      7
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      6,
+      8
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      6,
+      13
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      6,
+      14
+    ],
+    "likelihood": 0.39062041516795337
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      6,
+      16
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      6,
+      17
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      7,
+      9
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      7,
+      10
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      7,
+      15
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      7,
+      16
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      7,
+      17
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      8,
+      9
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      8,
+      10
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      8,
+      15
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      8,
+      16
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      8,
+      17
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      9,
+      13
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      9,
+      14
+    ],
+    "likelihood": 0.5769600652220914
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      9,
+      16
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      9,
+      17
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      10,
+      13
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      10,
+      14
+    ],
+    "likelihood": 0.5628574912513822
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      10,
+      16
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      10,
+      17
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      11,
+      16
+    ],
+    "likelihood": 0.31079131805603954
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      11,
+      17
+    ],
+    "likelihood": 0.21661150345639715
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      13,
+      15
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      13,
+      16
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      13,
+      17
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      14,
+      15
+    ],
+    "likelihood": 0.40039103123860703
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      15,
+      16
+    ],
+    "likelihood": 1.0
+  },
+  {
+    "type": "orthogonal",
+    "strokes": [
+      15,
+      17
+    ],
+    "likelihood": 1.0
+  }
+]

@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Sketch Optimization Results</title>
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            color: #34495e;
+            margin-bottom: 10px;
+            font-size: 2em;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #5d6d7e;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            font-weight: 500;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #7f8c8d;
+            margin: 25px 0 12px 0;
+            font-size: 1.15em;
+            font-weight: 500;
+        }
+
+        .method-section {
+            margin: 25px 0;
+            line-height: 1.8;
+        }
+
+        .method-section p {
+            margin: 12px 0;
+        }
+
+        .method-section ul {
+            margin: 12px 0 12px 25px;
+        }
+
+        .method-section li {
+            margin: 8px 0;
+        }
+
+        .equation {
+            background: #f8f9fa;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #3498db;
+            font-family: 'Georgia', serif;
+            font-size: 1.05em;
+            line-height: 1.8;
+        }
+
+        .equation-main {
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .equation-params {
+            font-size: 0.95em;
+            color: #5d6d7e;
+            line-height: 1.6;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .stat-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 6px;
+            border-left: 3px solid #3498db;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: #f8f9fa;
+            color: #5d6d7e;
+            font-weight: 600;
+        }
+
+        .scene-card {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .scene-title {
+            font-size: 1.3em;
+            color: #34495e;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .improvement-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 3px;
+            font-weight: 600;
+            margin-left: 10px;
+            font-size: 0.9em;
+        }
+
+        .improvement-positive {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .improvement-negative {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .row-main {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .row-constraints {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+        }
+
+        .viz-item h4 {
+            color: #5d6d7e;
+            margin-bottom: 8px;
+            font-size: 1em;
+            font-weight: 500;
+        }
+
+        model-viewer {
+            width: 100%;
+            height: 300px;
+            background-color: #fafafa;
+            border-radius: 4px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .viz-item img {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: 4px;
+            border: 1px solid #e0e0e0;
+            background: white;
+        }
+
+        strong {
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>VGGT-based 3D Sketch Optimization</h1>
+
+        <h2>Method</h2>
+
+        <div class="method-section">
+            <h3>Optimization Framework</h3>
+            <p>We refine VGGT's 3D predictions using progressive soft constraints:</p>
+
+            <div class="equation">
+                <div class="equation-main">
+                    E = w<sub>p</sub> · E<sub>proj</sub> + w<sub>l</sub> · E<sub>length</sub> +
+                    w<sub>c</sub> · Σ L(α<sub>i</sub>) · C<sub>i</sub>²
+                </div>
+                <div class="equation-params">
+                    where:<br>
+                    • E<sub>proj</sub>: 2D projection fidelity to input sketch<br>
+                    • E<sub>length</sub>: Preservation of VGGT-predicted stroke lengths<br>
+                    • L(α): True2Form likelihood function L(α) = min(1, a·α<sup>b</sup>)<br>
+                    • C<sub>i</sub>: Constraint violations (connectivity, parallel, orthogonal)
+                </div>
+            </div>
+
+            <h3>Implementation Details</h3>
+            <ul>
+                <li><strong>Soft constraints:</strong> Each constraint weighted by likelihood L(α) and constraint weight w<sub>c</sub>.</li>
+
+                <li><strong>Connectivity constraint:</strong> Detects close endpoints. Uses likelihood function with distance bounds (inner=0.001, outer=0.015).</li>
+
+                <li><strong>Constraint processing order:</strong> Connectivity → Parallel → Orthogonal.</li>
+
+                <li><strong>Angle boundaries:</strong> True2Form's default 5°-15° for parallel/orthogonal.</li>
+            </ul>
+
+            <h3>Configuration Search</h3>
+            <p>We tested different constraint strategies, boundary parameters, and weights in various combinations:</p>
+
+            <p><strong>Constraint strategies:</strong> Hard constraints (strict/medium/loose bounds, various epsilon thresholds) vs. soft constraints, with/without connectivity. Soft constraints with connectivity consistently outperformed other combinations.</p>
+
+            <p><strong>Angle boundaries:</strong> Grid search over 12 configurations for parallel/orthogonal bounds. Best: 5°/15° (+7.58%).</p>
+
+            <p><strong>Connectivity boundaries:</strong> Grid search over 9 combinations of inner/outer bounds. Best: inner=0.001, outer=0.015.</p>
+
+            <p><strong>Constraint weights:</strong> Grid search over unified weights vs. separate weights (different w<sub>c</sub> for connectivity/parallel/orthogonal). Best: w<sub>c</sub>=12.0 (unified), w<sub>l</sub>=0.02, w<sub>p</sub>=1e-6.</p>
+
+            <p><strong>Result:</strong> Connectivity (inner=0.001, outer=0.015) + angle bounds (5°/15°) + soft constraints achieved best performance.</p>
+
+            <h3>Final Configuration</h3>
+            <table>
+                <tr>
+                    <th>Parameter</th>
+                    <th>Value</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>Constraint weight</td>
+                    <td><code>w<sub>c</sub>=12.0</code></td>
+                    <td>Unified weight for all constraint types</td>
+                </tr>
+                <tr>
+                    <td>Length weight</td>
+                    <td><code>w<sub>l</sub>=0.02</code></td>
+                    <td>Prevents over-deformation of VGGT predictions</td>
+                </tr>
+                <tr>
+                    <td>Projection weight</td>
+                    <td><code>w<sub>p</sub>=1e-06</code></td>
+                    <td>Maintains 2D sketch fidelity</td>
+                </tr>
+                <tr>
+                    <td>Connectivity bounds</td>
+                    <td><code>inner=0.001, outer=0.015</code></td>
+                    <td>Distance likelihood bounds for soft connectivity weights</td>
+                </tr>
+                <tr>
+                    <td>Angle bounds (parallel/orthogonal)</td>
+                    <td><code>5° to 15°</code></td>
+                    <td>From True2Form paper</td>
+                </tr>
+            </table>
+
+        <p style="text-align: center; margin: 30px 0;">
+            <a href="all_scenes.html" style="color: #3498db; text-decoration: underline; font-size: 1.1em;">View All 100 Scenes →</a>
+        </p>
+
+        <h2>Evaluation</h2>
+
+        <div class="method-section">
+            <h3>Procrustes Alignment</h3>
+            <p>We use Procrustes analysis to handle coordinate system differences between VGGT and ground truth:</p>
+            <ul>
+                <li><strong>Alignment:</strong> Compute optimal similarity transform (rotation, translation, uniform scaling) to align VGGT predictions to GT coordinates.</li>
+                <li><strong>Stroke matching:</strong> Match optimized and GT strokes via stroke_id (preserving original CAD indices).</li>
+                <li><strong>Error metric:</strong> Mean 3D endpoint distance after alignment. Improvement = (error<sub>before</sub> - error<sub>after</sub>) / error<sub>before</sub> × 100%.</li>
+            </ul>
+        </div>
+
+        <h2>Results (100 Test Scenes)</h2>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">100</div>
+                <div class="stat-label">Test Scenes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">+8.64%</div>
+                <div class="stat-label">Mean Improvement</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">98/100</div>
+                <div class="stat-label">Scenes Improved</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">+25.16%</div>
+                <div class="stat-label">Best Improvement</div>
+            </div>
+        </div>
+
+        <p style="text-align: center; margin: 30px 0;">
+            <a href="all_scenes.html" style="color: #3498db; text-decoration: underline; font-size: 1.1em;">View All 100 Scenes →</a>
+        </p>
+
+        <h2>Best Performing Scenes</h2>
+
+        <!-- Scene 23 -->
+        <div class="scene-card">
+            <div class="scene-title">
+                Scene 23
+                <span class="improvement-badge improvement-positive">+25.16%</span>
+            </div>
+
+            <div class="row-main">
+                <div class="viz-item">
+                    <h4>Input Sketch</h4>
+                    <img src="./best_config_100scenes_20251020_145333/item_23/projection.png">
+                </div>
+
+                <div class="viz-item">
+                    <h4>Ground Truth</h4>
+                    <model-viewer
+                        src="./best_config_100scenes_20251020_145333/item_23/1_ground_truth_cad.glb"
+                        camera-controls
+                        disable-zoom
+                        auto-rotate-delay="999999"
+                        interaction-prompt="none">
+                    </model-viewer>
+                </div>
+
+                <div class="viz-item">
+                    <h4>VGGT Fitted</h4>
+                    <model-viewer
+                        src="./best_config_100scenes_20251020_145333/item_23/3_vggt_fitted_strokes.glb"
+                        camera-controls
+                        disable-zoom
+                        auto-rotate-delay="999999"
+                        interaction-prompt="none">
+                    </model-viewer>
+                </div>
+
+                <div class="viz-item">
+                    <h4>Optimized</h4>
+                    <model-viewer
+                        src="./best_config_100scenes_20251020_145333/item_23/4_optimized_strokes.glb"
+                        camera-controls
+                        disable-zoom
+                        auto-rotate-delay="999999"
+                        interaction-prompt="none">
+                    </model-viewer>
+                </div>
+            </div>
+
+            <div class="row-constraints">
+                <div class="viz-item">
+                    <h4>Connectivity</h4>
+                    <img src="./best_config_100scenes_20251020_145333/item_23/5_stage1_connectivity_constraints.png">
+                </div>
+
+                <div class="viz-item">
+                    <h4>Parallel</h4>
+                    <img src="./best_config_100scenes_20251020_145333/item_23/5_stage2_parallel_constraints.png">
+                </div>
+
+                <div class="viz-item">
+                    <h4>Orthogonal</h4>
+                    <img src="./best_config_100scenes_20251020_145333/item_23/5_stage3_orthogonal_constraints.png">
+                </div>
+            </div>
+        </div>
+
+        <!-- Scene 57 -->
+        <div class="scene-card">
+            <div class="scene-title">
+                Scene 57
+                <span class="improvement-badge improvement-positive">+23.74%</span>
+            </div>
+
+            <div class="row-main">
+                <div class="viz-item">
+                    <h4>Input Sketch</h4>
+                    <img src="./best_config_100scenes_20251020_145333/item_57/projection.png">
+                </div>
+
+                <div class="viz-item">
+                    <h4>Ground Truth</h4>
+                    <model-viewer
+                        src="./best_config_100scenes_20251020_145333/item_57/1_ground_truth_cad.glb"
+                        camera-controls
+                        disable-zoom
+                        auto-rotate-delay="999999"
+                        interaction-prompt="none">
+                    </model-viewer>
+                </div>
+
+                <div class="viz-item">
+                    <h4>VGGT Fitted</h4>
+                    <model-viewer
+                        src="./best_config_100scenes_20251020_145333/item_57/3_vggt_fitted_strokes.glb"
+                        camera-controls
+                        disable-zoom
+                        auto-rotate-delay="999999"
+                        interaction-prompt="none">
+                    </model-viewer>
+                </div>
+
+                <div class="viz-item">
+                    <h4>Optimized</h4>
+                    <model-viewer
+                        src="./best_config_100scenes_20251020_145333/item_57/4_optimized_strokes.glb"
+                        camera-controls
+                        disable-zoom
+                        auto-rotate-delay="999999"
+                        interaction-prompt="none">
+                    </model-viewer>
+                </div>
+            </div>
+
+            <div class="row-constraints">
+                <div class="viz-item">
+                    <h4>Connectivity</h4>
+                    <img src="./best_config_100scenes_20251020_145333/item_57/5_stage1_connectivity_constraints.png">
+                </div>
+
+                <div class="viz-item">
+                    <h4>Parallel</h4>
+                    <img src="./best_config_100scenes_20251020_145333/item_57/5_stage2_parallel_constraints.png">
+                </div>
+
+                <div class="viz-item">
+                    <h4>Orthogonal</h4>
+                    <img src="./best_config_100scenes_20251020_145333/item_57/5_stage3_orthogonal_constraints.png">
+                </div>
+            </div>
+        </div>
+
+        <!-- Scene 54 -->
+        <div class="scene-card">
+            <div class="scene-title">
+                Scene 54
+                <span class="improvement-badge improvement-positive">+23.23%</span>
+            </div>
+
+            <div class="row-main">
+                <div class="viz-item">
+                    <h4>Input Sketch</h4>
+                    <img src="./best_config_100scenes_20251020_145333/item_54/projection.png">
+                </div>
+
+                <div class="viz-item">
+                    <h4>Ground Truth</h4>
+                    <model-viewer
+                        src="./best_config_100scenes_20251020_145333/item_54/1_ground_truth_cad.glb"
+                        camera-controls
+                        disable-zoom
+                        auto-rotate-delay="999999"
+                        interaction-prompt="none">
+                    </model-viewer>
+                </div>
+
+                <div class="viz-item">
+                    <h4>VGGT Fitted</h4>
+                    <model-viewer
+                        src="./best_config_100scenes_20251020_145333/item_54/3_vggt_fitted_strokes.glb"
+                        camera-controls
+                        disable-zoom
+                        auto-rotate-delay="999999"
+                        interaction-prompt="none">
+                    </model-viewer>
+                </div>
+
+                <div class="viz-item">
+                    <h4>Optimized</h4>
+                    <model-viewer
+                        src="./best_config_100scenes_20251020_145333/item_54/4_optimized_strokes.glb"
+                        camera-controls
+                        disable-zoom
+                        auto-rotate-delay="999999"
+                        interaction-prompt="none">
+                    </model-viewer>
+                </div>
+            </div>
+
+            <div class="row-constraints">
+                <div class="viz-item">
+                    <h4>Connectivity</h4>
+                    <img src="./best_config_100scenes_20251020_145333/item_54/5_stage1_connectivity_constraints.png">
+                </div>
+
+                <div class="viz-item">
+                    <h4>Parallel</h4>
+                    <img src="./best_config_100scenes_20251020_145333/item_54/5_stage2_parallel_constraints.png">
+                </div>
+
+                <div class="viz-item">
+                    <h4>Orthogonal</h4>
+                    <img src="./best_config_100scenes_20251020_145333/item_54/5_stage3_orthogonal_constraints.png">
+                </div>
+            </div>
+        </div>
+
+        <h2>Worst Performing Scenes</h2>
+
+        <!-- Scene 32 -->
+        <div class="scene-card">
+            <div class="scene-title">
+                Scene 32
+                <span class="improvement-badge improvement-negative">-1.24%</span>
+            </div>
+
+            <div class="row-main">
+                <div class="viz-item">
+                    <h4>Input Sketch</h4>
+                    <img src="./best_config_100scenes_20251020_145333/item_32/projection.png">
+                </div>
+
+                <div class="viz-item">
+                    <h4>Ground Truth</h4>
+                    <model-viewer
+                        src="./best_config_100scenes_20251020_145333/item_32/1_ground_truth_cad.glb"
+                        camera-controls
+                        disable-zoom
+                        auto-rotate-delay="999999"
+                        interaction-prompt="none">
+                    </model-viewer>
+                </div>
+
+                <div class="viz-item">
+                    <h4>VGGT Fitted</h4>
+                    <model-viewer
+                        src="./best_config_100scenes_20251020_145333/item_32/3_vggt_fitted_strokes.glb"
+                        camera-controls
+                        disable-zoom
+                        auto-rotate-delay="999999"
+                        interaction-prompt="none">
+                    </model-viewer>
+                </div>
+
+                <div class="viz-item">
+                    <h4>Optimized</h4>
+                    <model-viewer
+                        src="./best_config_100scenes_20251020_145333/item_32/4_optimized_strokes.glb"
+                        camera-controls
+                        disable-zoom
+                        auto-rotate-delay="999999"
+                        interaction-prompt="none">
+                    </model-viewer>
+                </div>
+            </div>
+
+            <div class="row-constraints">
+                <div class="viz-item">
+                    <h4>Connectivity</h4>
+                    <img src="./best_config_100scenes_20251020_145333/item_32/5_stage1_connectivity_constraints.png">
+                </div>
+
+                <div class="viz-item">
+                    <h4>Parallel</h4>
+                    <img src="./best_config_100scenes_20251020_145333/item_32/5_stage2_parallel_constraints.png">
+                </div>
+
+                <div class="viz-item">
+                    <h4>Orthogonal</h4>
+                    <img src="./best_config_100scenes_20251020_145333/item_32/5_stage3_orthogonal_constraints.png">
+                </div>
+            </div>
+        </div>
+
+        <!-- Scene 36 -->
+        <div class="scene-card">
+            <div class="scene-title">
+                Scene 36
+                <span class="improvement-badge improvement-negative">-0.10%</span>
+            </div>
+
+            <div class="row-main">
+                <div class="viz-item">
+                    <h4>Input Sketch</h4>
+                    <img src="./best_config_100scenes_20251020_145333/item_36/projection.png">
+                </div>
+
+                <div class="viz-item">
+                    <h4>Ground Truth</h4>
+                    <model-viewer
+                        src="./best_config_100scenes_20251020_145333/item_36/1_ground_truth_cad.glb"
+                        camera-controls
+                        disable-zoom
+                        auto-rotate-delay="999999"
+                        interaction-prompt="none">
+                    </model-viewer>
+                </div>
+
+                <div class="viz-item">
+                    <h4>VGGT Fitted</h4>
+                    <model-viewer
+                        src="./best_config_100scenes_20251020_145333/item_36/3_vggt_fitted_strokes.glb"
+                        camera-controls
+                        disable-zoom
+                        auto-rotate-delay="999999"
+                        interaction-prompt="none">
+                    </model-viewer>
+                </div>
+
+                <div class="viz-item">
+                    <h4>Optimized</h4>
+                    <model-viewer
+                        src="./best_config_100scenes_20251020_145333/item_36/4_optimized_strokes.glb"
+                        camera-controls
+                        disable-zoom
+                        auto-rotate-delay="999999"
+                        interaction-prompt="none">
+                    </model-viewer>
+                </div>
+            </div>
+
+            <div class="row-constraints">
+                <div class="viz-item">
+                    <h4>Connectivity</h4>
+                    <img src="./best_config_100scenes_20251020_145333/item_36/5_stage1_connectivity_constraints.png">
+                </div>
+
+                <div class="viz-item">
+                    <h4>Parallel</h4>
+                    <img src="./best_config_100scenes_20251020_145333/item_36/5_stage2_parallel_constraints.png">
+                </div>
+
+                <div class="viz-item">
+                    <h4>Orthogonal</h4>
+                    <img src="./best_config_100scenes_20251020_145333/item_36/5_stage3_orthogonal_constraints.png">
+                </div>
+            </div>
+        </div>
+
+        <!-- Scene 61 -->
+        <div class="scene-card">
+            <div class="scene-title">
+                Scene 61
+                <span class="improvement-badge improvement-positive">+0.16%</span>
+            </div>
+
+            <div class="row-main">
+                <div class="viz-item">
+                    <h4>Input Sketch</h4>
+                    <img src="./best_config_100scenes_20251020_145333/item_61/projection.png">
+                </div>
+
+                <div class="viz-item">
+                    <h4>Ground Truth</h4>
+                    <model-viewer
+                        src="./best_config_100scenes_20251020_145333/item_61/1_ground_truth_cad.glb"
+                        camera-controls
+                        disable-zoom
+                        auto-rotate-delay="999999"
+                        interaction-prompt="none">
+                    </model-viewer>
+                </div>
+
+                <div class="viz-item">
+                    <h4>VGGT Fitted</h4>
+                    <model-viewer
+                        src="./best_config_100scenes_20251020_145333/item_61/3_vggt_fitted_strokes.glb"
+                        camera-controls
+                        disable-zoom
+                        auto-rotate-delay="999999"
+                        interaction-prompt="none">
+                    </model-viewer>
+                </div>
+
+                <div class="viz-item">
+                    <h4>Optimized</h4>
+                    <model-viewer
+                        src="./best_config_100scenes_20251020_145333/item_61/4_optimized_strokes.glb"
+                        camera-controls
+                        disable-zoom
+                        auto-rotate-delay="999999"
+                        interaction-prompt="none">
+                    </model-viewer>
+                </div>
+            </div>
+
+            <div class="row-constraints">
+                <div class="viz-item">
+                    <h4>Connectivity</h4>
+                    <img src="./best_config_100scenes_20251020_145333/item_61/5_stage1_connectivity_constraints.png">
+                </div>
+
+                <div class="viz-item">
+                    <h4>Parallel</h4>
+                    <img src="./best_config_100scenes_20251020_145333/item_61/5_stage2_parallel_constraints.png">
+                </div>
+
+                <div class="viz-item">
+                    <h4>Orthogonal</h4>
+                    <img src="./best_config_100scenes_20251020_145333/item_61/5_stage3_orthogonal_constraints.png">
+                </div>
+            </div>
+        </div></div>
+    </div>
+</body>
+</html>

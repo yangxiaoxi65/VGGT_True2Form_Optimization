@@ -1,0 +1,28 @@
+{
+  "data_idx": 98,
+  "num_strokes": 22,
+  "num_constraints": 164,
+  "stroke_types": {
+    "lines": 22,
+    "curves": 0
+  },
+  "constraint_types": {
+    "connectivity": 27,
+    "parallel": 28,
+    "orthogonal": 109
+  },
+  "constraint_sources": {
+    "2d": 0,
+    "3d": 0,
+    "hybrid": 0
+  },
+  "optimization_config": {
+    "wp": 1e-06,
+    "wl": 0.02,
+    "wc": 12.0,
+    "wc_conn": 12.0,
+    "wc_par": 12.0,
+    "wc_orth": 12.0
+  },
+  "method": "layer2_progressive_optimization"
+}

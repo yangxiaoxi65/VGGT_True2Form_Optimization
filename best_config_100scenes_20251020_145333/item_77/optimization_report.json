@@ -1,0 +1,22 @@
+{
+  "before_optimization": {
+    "mean_aligned_error": 1.4517918531613063,
+    "num_strokes": 16,
+    "num_lines": 16
+  },
+  "after_optimization": {
+    "mean_aligned_error": 1.3654852068188796,
+    "num_strokes": 16,
+    "num_lines": 16
+  },
+  "constraints_applied": 97,
+  "improved": true,
+  "weights": {
+    "wp": 1e-06,
+    "wl": 0.02,
+    "wc": 12.0,
+    "wc_conn": 12.0,
+    "wc_par": 12.0,
+    "wc_orth": 12.0
+  }
+}

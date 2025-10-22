@@ -1,0 +1,10 @@
+{
+  "depth_min": 0.4638999402523041,
+  "depth_max": 1.215299129486084,
+  "depth_mean": 0.8669551610946655,
+  "depth_std": 0.139913409948349,
+  "num_strokes": 27,
+  "stroke_types": {
+    "line": 27
+  }
+}
