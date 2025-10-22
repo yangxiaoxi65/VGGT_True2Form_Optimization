@@ -37,6 +37,33 @@
             z-index: 1000;
         }
         #backToTop:hover { background: #2980b9; }
+        .sort-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 0;
+        }
+        .sort-tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            color: #5d6d7e;
+            font-size: 1em;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        .sort-tab:hover {
+            color: #3498db;
+            border-bottom-color: #3498db;
+        }
+        .sort-tab.active {
+            color: #3498db;
+            border-bottom-color: #3498db;
+            font-weight: 600;
+        }
     </style>
 </head>
 <body>
@@ -53,7 +80,12 @@
     </script>
     <div class="container">
         <h1>All 100 Test Scenes</h1>
-        <p style="margin-bottom: 30px;"><a href="results_final.html">← Back to Summary</a></p>
+        <p style="margin-bottom: 15px;"><a href="index.html">← Back to Summary</a></p>
+
+        <div class="sort-tabs">
+            <a href="all_scenes.html" class="sort-tab active">By Scene ID</a>
+            <a href="all_scenes_sorted.html" class="sort-tab">By Improvement Rate</a>
+        </div>
 
 
         <div class="scene-card">
